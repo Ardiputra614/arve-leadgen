@@ -1,0 +1,25 @@
+# /etc/systemd/system/arve-leadgen.service
+[Unit]
+Description=ARVE Leadgen API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=leadgen
+Group=leadgen
+EnvironmentFile=/etc/arve-leadgen/env
+WorkingDirectory=/opt/arve-leadgen/current
+ExecStart=/opt/arve-leadgen/current/leadgen
+Restart=on-failure
+RestartSec=5
+# Batasi sumber daya agar ARVEPoS, 9Router, dan WA Gateway tidak terganggu.
+MemoryMax=256M
+CPUQuota=50%
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadOnlyPaths=/opt/arve-leadgen
+
+[Install]
+WantedBy=multi-user.target
